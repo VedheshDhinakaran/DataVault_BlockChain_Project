@@ -1,14 +1,55 @@
+# ---------------------------------------------------------------- dependencies
 node_modules/
+
+# ---------------------------------------------------------------- secrets
+# Keep only the example file; real keys and RPC URLs never go in git.
 .env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------- build output
 contracts/artifacts/
 contracts/cache/
+contracts/typechain-types/
+frontend/dist/
+crytic-export/
+
+# ---------------------------------------------------------------- test / coverage output
 contracts/coverage/
 contracts/coverage.json
-contracts/typechain-types/
+gas-report*.txt
+!docs/gas-report.txt
+
+# ---------------------------------------------------------------- local runtime data
+# Gateway SQLite store (sessions, wrapped keys, logs) is per-machine state.
 gateway/data/
-frontend/dist/
+*.db
+*.sqlite
+*.sqlite3
+# Deployment files for throwaway local chains (addresses change on every restart).
 shared/deployments/localhost.json
 shared/deployments/hardhat.json
-crytic-export/
+
+# ---------------------------------------------------------------- report drafts and print copies
+# Only DataVault_Final_Report.docx / .pdf are committed.
+Blockchain_End_Sem_Report_Template*.docx
+DataVault_End_Sem_Report*.docx
+DataVault_End_Sem_Report*.pdf
+DataVault_Final_Report_PRINT_*.pdf
+# Office lock files created while a document is open
+~$*
+
+# ---------------------------------------------------------------- Python (Slither venv)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---------------------------------------------------------------- logs, OS and editor files
 *.log
+npm-debug.log*
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
